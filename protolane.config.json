@@ -26,8 +26,7 @@
   "env": ".env",
   "signIn": "manual",
   "preview": {
-    "source": "deployment",
-    "match": "Preview",
+    "source": "vercel",
     "host": "Vercel"
   },
   "ownServiceWorker": true,

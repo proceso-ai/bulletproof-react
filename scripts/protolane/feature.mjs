@@ -605,6 +605,27 @@ function gh(...args) {
 
 function previewState(sha) {
   const { source, match } = config.preview;
+  if (source === "vercel") {
+    const status = JSON.parse(
+      gh(
+        "api",
+        `repos/${repo()}/commits/${sha}/statuses`,
+        "--jq",
+        '[.[] | select(.context == "Vercel")][0] // {} | {state, url: .target_url} | tojson',
+      ),
+    );
+    if (status.state !== "success") return status;
+    const summaries = gh(
+      "api",
+      `repos/${repo()}/commits/${sha}/check-runs`,
+      "--jq",
+      '.check_runs[] | select(.app.slug | test("vercel")) | .output.summary // ""',
+    );
+    const host = summaries.match(
+      /\/open-feedback\/([a-z0-9.-]+\.vercel\.app)/,
+    )?.[1];
+    return host ? { state: "success", url: `https://${host}/` } : status;
+  }
   if (source === "status") {
     const query = `[.[] | select(.context | startswith(${JSON.stringify(match)}))][0] // {} | {state, url: .target_url} | tojson`;
     return JSON.parse(
