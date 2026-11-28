@@ -1,0 +1,15 @@
+{
+  "label": "v2 wide drawer",
+  "date": "2026-11-28T11:04:52.779Z",
+  "tag": "checkpoint/announcements/v2-wide-drawer",
+  "screens": [
+    {
+      "path": "/app/announcements",
+      "file": "1-app-announcements.png"
+    },
+    {
+      "path": "/app/discussions",
+      "file": "2-app-discussions.png"
+    }
+  ]
+}

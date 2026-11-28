@@ -29,7 +29,7 @@ export const AnnouncementDrawer = ({
       </DrawerTrigger>
       <DrawerContent
         aria-describedby={undefined}
-        className="flex w-full flex-col gap-6 overflow-y-auto sm:max-w-xl"
+        className="flex w-full flex-col gap-6 overflow-y-auto sm:max-w-3xl"
       >
         <DrawerHeader>
           <DrawerTitle>{title}</DrawerTitle>
