@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/protolane/feature.mjs *)",
+      "Bash(node scripts/protolane/ledger.mjs)",
+      "Bash(node scripts/protolane/checks.mjs *)",
+      "Bash(sh scripts/protolane/setup.sh)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/protolane/edit-guard.mjs\""
+          }
+        ]
+      }
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "protolane": {
+      "source": {
+        "source": "github",
+        "repo": "proceso-ai/protolane"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "protolane@protolane": true
+  }
+}

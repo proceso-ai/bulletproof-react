@@ -1,0 +1,11 @@
+/apps/react-vite/prototype/ledger-exceptions.json @jmdelpinob
+/design-system/baseline.json             @jmdelpinob
+/.github/                                @jmdelpinob
+/.claude/settings.json                   @jmdelpinob
+/protolane.config.json                   @jmdelpinob
+/scripts/protolane/                      @jmdelpinob
+/apps/react-vite/src/lib/auth.tsx           @jmdelpinob
+/apps/react-vite/src/lib/authorization.tsx  @jmdelpinob
+/apps/react-vite/src/features/auth/         @jmdelpinob
+/apps/react-vite/src/testing/               @jmdelpinob
+/apps/react-vite/mock-server.ts             @jmdelpinob
