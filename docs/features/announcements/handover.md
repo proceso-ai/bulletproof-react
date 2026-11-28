@@ -30,7 +30,7 @@ On this branch's preview (or the app run locally), sign in and open `/app/discus
 ## Decisions
 
 - Announcements has its own side-menu entry and list, laid out like Discussions.
-- The table shows Title, Author, Audience, Published At (named to match Created At) and Pinned.
+- The table shows Title, Author, Audience and Published At (named to match Created At). There is no Pinned column: the label beside the title is enough.
 - Pinned announcements come first, then newest, 10 per page. Proposed during the build and not explicitly confirmed.
 - Titles are bold and pinned ones carry a small Pinned label. This is now a design rule, and Discussions titles are bold to match.
 - An announcement opens in a drawer, chosen over its own page and a dialog, because people read an announcement and go back to the list. The separate page was removed, so a single announcement has no link of its own.
@@ -67,7 +67,6 @@ In `apps/react-vite/src/types`; the fakes are typed against them.
 - Is the team name enough for "who it went to", or do leads need the list of people?
 - Who may post and pin?
 - Does an announcement need its own link?
-- Should the Pinned column go, now that the label sits beside the title?
 - The design rule says records open on their own page. Should it allow a drawer for announcements, or should every record use one?
 
 ## Not designed

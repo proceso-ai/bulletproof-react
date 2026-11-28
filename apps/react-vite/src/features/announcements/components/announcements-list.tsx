@@ -84,17 +84,6 @@ export const AnnouncementsList = () => {
           },
         },
         {
-          title: 'Pinned',
-          field: 'pinned',
-          Cell({ entry: { pinned } }) {
-            return pinned ? (
-              <PinnedLabel />
-            ) : (
-              <span className="text-muted-foreground">No</span>
-            );
-          },
-        },
-        {
           title: '',
           field: 'id',
           Cell({ entry: { id, title } }) {
