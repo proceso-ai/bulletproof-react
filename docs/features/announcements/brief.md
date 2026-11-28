@@ -31,3 +31,12 @@ None yet.
 
 - Feature notes pasted in chat, 2026-11-28.
 - March survey of team leads (14 of 40 asked), as cited in those notes; the survey itself was not provided.
+
+## User stories
+
+Drafts, not yet reviewed.
+
+- As a team lead, I want to post an announcement to a team or to everyone in one place so that I do not repeat it across discussions.
+- As a team lead, I want to pin important announcements so that people do not miss them.
+- As a team lead, I want to see who an announcement went to so that I know it reached the right people.
+- As a team member, I want to read announcements in one list so that I do not miss updates.
