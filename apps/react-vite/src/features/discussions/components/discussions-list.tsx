@@ -46,6 +46,9 @@ export const DiscussionsList = ({
         {
           title: 'Title',
           field: 'title',
+          Cell({ entry: { title } }) {
+            return <span className="font-bold">{title}</span>;
+          },
         },
         {
           title: 'Created At',

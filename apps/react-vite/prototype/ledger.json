@@ -1,0 +1,29 @@
+{
+  "generated": "by scripts/protolane/ledger.mjs from the fake headers; never edit by hand",
+  "fakes": [
+    {
+      "feature": "announcements",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/announcements/get-announcement.ts",
+      "standsInFor": "GET /announcements/:announcementId",
+      "why": "Announcements have no table or API yet.",
+      "contract": "{ data: Announcement }, 404 { message } when it does not exist; Announcement as in GET /announcements",
+      "screens": [
+        "/app/announcements"
+      ],
+      "task": "Build GET /announcements/:announcementId returning { data: Announcement }, 404 { message } when it does not exist; Announcement as in GET /announcements"
+    },
+    {
+      "feature": "announcements",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/announcements/list-announcements.ts",
+      "standsInFor": "GET /announcements",
+      "why": "Announcements have no table or API yet.",
+      "contract": "{ data: Announcement[]; meta: { page, total, totalPages } }, 10 per page, pinned first, then newest; Announcement { id; createdAt; publishedAt; title; body: markdown; pinned: boolean; team: { id, name } | null (null = everyone); author: { id, firstName, lastName } }",
+      "screens": [
+        "/app/announcements"
+      ],
+      "task": "Build GET /announcements returning { data: Announcement[]; meta: { page, total, totalPages } }, 10 per page, pinned first, then newest; Announcement { id; createdAt; publishedAt; title; body: markdown; pinned: boolean; team: { id, name } | null (null = everyone); author: { id, firstName, lastName } }"
+    }
+  ]
+}
