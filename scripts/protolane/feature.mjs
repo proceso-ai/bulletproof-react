@@ -172,7 +172,9 @@ async function start(args) {
 
   let saved;
   const carry =
-    from !== target && changes().length > 0 && from === defaultBranch();
+    from !== target &&
+    changes().length > 0 &&
+    (from === defaultBranch() || from === base);
   if (carry)
     saved = `your unsaved work was carried over from ${from} and saved on ${target}`;
   else if (from !== target && changes().length) {
@@ -316,10 +318,12 @@ async function capture(url, shots) {
   }
 }
 
-const signInWarning =
-  config.signIn === "supabase"
-    ? `screenshots show the sign-in page, because ${config.env} has no working PROTOTYPE_EMAIL and PROTOTYPE_PASSWORD`
-    : undefined;
+const signInWarnings = {
+  supabase: `screenshots show the sign-in page, because ${config.env} has no working PROTOTYPE_EMAIL and PROTOTYPE_PASSWORD`,
+  manual:
+    "screenshots show the sign-in page, because the kit cannot sign in to this app yet (protolane.config.json → signIn)",
+};
+const signInWarning = signInWarnings[config.signIn];
 
 async function saveCheckpoint(name, branch, label, screens) {
   const tag = tagFor(name, label);
@@ -584,6 +588,10 @@ async function status() {
   });
 }
 
+const repo = () =>
+  config.repo ||
+  gh("repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner");
+
 function gh(...args) {
   const result = spawnSync("gh", args, { encoding: "utf8" });
   if (result.error)
@@ -600,12 +608,12 @@ function previewState(sha) {
   if (source === "status") {
     const query = `[.[] | select(.context | startswith(${JSON.stringify(match)}))][0] // {} | {state, url: .target_url} | tojson`;
     return JSON.parse(
-      gh("api", `repos/{owner}/{repo}/commits/${sha}/statuses`, "--jq", query),
+      gh("api", `repos/${repo()}/commits/${sha}/statuses`, "--jq", query),
     );
   }
   const id = gh(
     "api",
-    `repos/{owner}/{repo}/deployments?sha=${sha}`,
+    `repos/${repo()}/deployments?sha=${sha}`,
     "--jq",
     `[.[] | select(.environment | startswith(${JSON.stringify(match)}))][0].id // ""`,
   );
@@ -613,7 +621,7 @@ function previewState(sha) {
   return JSON.parse(
     gh(
       "api",
-      `repos/{owner}/{repo}/deployments/${id}/statuses`,
+      `repos/${repo()}/deployments/${id}/statuses`,
       "--jq",
       ".[0] // {} | {state, url: .environment_url} | tojson",
     ),
@@ -833,15 +841,7 @@ async function handover(args) {
       `The branch could not be sent to GitHub, so there is no pull request. Git said: ${push.stderr.trim()}`,
     );
 
-  const repo = gh(
-    "repo",
-    "view",
-    "--json",
-    "nameWithOwner",
-    "--jq",
-    ".nameWithOwner",
-  );
-  const base = `https://github.com/${repo}/blob/${git("rev-parse", "HEAD")}/${relative(root, folder)}/`;
+  const base = `https://github.com/${repo()}/blob/${git("rev-parse", "HEAD")}/${relative(root, folder)}/`;
   const body = page.replace(
     /\]\((?!https?:)([^)]+)\)/g,
     (_, path) => `](${base}${path}${path.endsWith(".png") ? "?raw=true" : ""})`,
@@ -854,6 +854,8 @@ async function handover(args) {
   const open = gh(
     "pr",
     "list",
+    "--repo",
+    repo(),
     "--head",
     branch,
     "--state",
@@ -868,6 +870,8 @@ async function handover(args) {
     gh(
       "pr",
       "create",
+      "--repo",
+      repo(),
       "--draft",
       "--base",
       defaultBranch(),
@@ -878,7 +882,7 @@ async function handover(args) {
       "--body-file",
       bodyFile,
     );
-  if (open) gh("pr", "edit", open, "--body-file", bodyFile);
+  if (open) gh("pr", "edit", open, "--repo", repo(), "--body-file", bodyFile);
   print({
     feature: name,
     handover: relative(root, file),
@@ -1001,6 +1005,8 @@ async function promote(args) {
     const pr = gh(
       "pr",
       "create",
+      "--repo",
+      repo(),
       "--base",
       main,
       "--head",

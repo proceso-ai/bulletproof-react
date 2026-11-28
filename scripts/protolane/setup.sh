@@ -161,7 +161,7 @@ esac
 if [ "$(curl -s -o /dev/null -m 3 -w '%{http_code}' http://localhost:6006/mcp 2>/dev/null)" = 200 ]; then
   say storybook 'running, so Claude looks up component props there'
 else
-  say storybook 'not running, so Claude reads component code instead (npm run storybook starts it)'
+  say storybook 'not running, so Claude reads component code instead (its storybook script starts it)'
 fi
 stop_if_todo
 
