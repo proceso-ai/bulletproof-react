@@ -9,7 +9,7 @@ From a new computer to a shared prototype. Keep the [cheat sheet](cheat-sheet.md
 3. **Download setup:** on GitHub open the proceso-ai/bulletproof-react repository, then `scripts`, `protolane`, `setup.sh`, and click **Download raw file**. It lands in Downloads.
 4. **Run it in Terminal:** press Cmd+Space, type Terminal, press Return. Type `sh` and a space, drag `setup.sh` from Downloads into the window, press Return.
 5. **Do each `todo` it lists**, then run it again (press the Up arrow, then Return). It installs what it can, signs you in to GitHub, copies the app into a folder called bulletproof-react in your home folder, and opens the app when everything is ready.
-6. **Open the app in Claude:** in the Claude app click **Code**, pick **Local**, then **Open folder…** and choose the bulletproof-react folder. Leave **Worktree** off. Install the kit once: type `/plugin install protolane --marketplace proceso-ai/protolane` (or ask your engineer), then say "set me up": it should say nothing needed changing.
+6. **Open the app in Claude:** in the Claude app click **Code**, pick **Local**, then **Open folder…** and choose the bulletproof-react folder. Leave **Worktree** off. When Claude offers to install the protolane plugin for this folder, say yes; then say "set me up": it should say nothing needed changing.
 
 ## 1. Brief
 
@@ -37,8 +37,25 @@ Say "share it". Claude sends your work and gives you a preview link and a three-
 
 ## Claude app or Terminal
 
-**Use the Claude app's Code tab**: its Browser pane shows the running app beside the chat (`.claude/launch.json` points it at the server start runs), Claude checks its own changes there, and the sidebar picks a session back up.
+Checked 2026-11-28 against [Claude Code on desktop](https://code.claude.com/docs/en/desktop) and [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart).
 
-**Only in a terminal**: the first setup run (the app cannot copy a folder from GitHub), installing Homebrew and signing in to GitHub (both wait for you to type), and scripted runs (`claude -p`).
+**Use the Claude app's Code tab.** Its preview gives you:
 
-Keep **Worktree** off: a worktree is a separate copy of the folder and does not get the settings file.
+| What                             | How                                                                                                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The running app beside the chat  | The **Browser** pane shows the app at its local address; `.claude/launch.json` points it at the server "start" runs. You can click through it while Claude works. |
+| Claude checks its own changes    | After an edit Claude takes screenshots, clicks and fills forms in the pane, and fixes what it finds (**Auto-verify changes** in the pane's ⋮ menu).               |
+| Start and stop the app           | The **Dev servers** menu at the top of the Browser pane.                                                                                                          |
+| Stay signed in                   | **Keep cookies** in the pane's ⋮ menu.                                                                                                                            |
+| Pick up a session                | Click it in the sidebar, or type `/resume` to continue one started in Terminal.                                                                                   |
+| Connectors for briefs            | **Customize → Connectors** (Notion, Google Drive and others); attach files and images to the chat.                                                                |
+| A terminal when a step needs one | The **Terminal** pane (Ctrl+\`), in the app's folder.                                                                                                             |
+
+**Only in a terminal** (Terminal, or the app's Terminal pane once the folder is open):
+
+- **The first setup run.** The app opens a folder on your computer but cannot copy one from GitHub, so step 4 above runs in Terminal.
+- **Installing Homebrew and signing in to GitHub.** Both wait for you to type (your Mac password, Return at each question); setup gives the exact line.
+- **Changing Claude's permission rules.** `/permissions` is not available in the app; an engineer edits `.claude/settings.json`.
+- **Scripted runs** (`claude -p`), which the app does not offer.
+
+Keep **Worktree** off: a worktree is a separate copy of the folder and does not get the settings file, so the app cannot sign in there.

@@ -11,7 +11,7 @@ Designers prototype on `feature/<name>` branches through Claude and the protolan
 | Fakes under `apps/react-vite/prototype/fakes/<feature>/`, regenerated with `node scripts/protolane/ledger.mjs` | Raw colours, arbitrary sizes, deprecated components (`design-system/deprecated.json`)                          |
 | `design-system/RULES.md` (rules saved from their corrections)                                                  |                                                                                                                |
 
-## Checks
+What enforces it:
 
 | Check             | Where                                                        | Refuses                                                                                                                                                       |
 | ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
