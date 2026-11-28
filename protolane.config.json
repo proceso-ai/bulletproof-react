@@ -4,7 +4,10 @@
   "app": "apps/react-vite",
   "run": "yarn",
   "devCommand": ["yarn", "dev", "--open"],
-  "checks": ["yarn check-types", "yarn lint"],
+  "checks": [
+    "yarn --cwd apps/react-vite check-types",
+    "yarn --cwd apps/react-vite lint"
+  ],
   "components": "apps/react-vite/src/components/ui",
   "componentImport": "@/components/ui",
   "tokens": "apps/react-vite/src/index.css",

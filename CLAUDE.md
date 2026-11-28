@@ -21,5 +21,5 @@ Written by protolane's adopt; re-run adopt to refresh it. These rules hold in ev
 5. **All states count.** Every new screen has empty, loading and error states, works in dark mode and by keyboard.
 6. **Learn from corrections.** When the designer corrects a visual or wording choice, apply it everywhere the same choice appears, then ask once: "Save this as a rule?" If yes, write one short rule in `design-system/RULES.md`: when an existing rule says otherwise, rewrite that rule in place instead of adding a second one, so no two rules contradict; otherwise append it under its section.
 7. **Speak plainly.** The designer is not an engineer. Report what changed on screen, not which files changed, unless asked.
-8. **Never break the branch.** After each change run `yarn check-types` and `yarn lint` and confirm the page still loads (`node scripts/protolane/feature.mjs status` says whether the preview answers; start runs it). If something fails, fix it before replying.
+8. **Never break the branch.** After each change run `yarn --cwd apps/react-vite check-types` and `yarn --cwd apps/react-vite lint` and confirm the page still loads (`node scripts/protolane/feature.mjs status` says whether the preview answers; start runs it). If something fails, fix it before replying.
 <!-- protolane:end -->
