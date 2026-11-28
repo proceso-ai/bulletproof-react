@@ -3,6 +3,10 @@ import Axios, { InternalAxiosRequestConfig } from 'axios';
 import { useNotifications } from '@/components/ui/notifications';
 import { env } from '@/config/env';
 import { paths } from '@/config/paths';
+import {
+  AnnouncementResponse,
+  AnnouncementsResponse,
+} from '@/types/announcement';
 
 function authRequestInterceptor(config: InternalAxiosRequestConfig) {
   if (config.headers) {
@@ -40,3 +44,13 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+
+export const getAnnouncements = (page = 1): Promise<AnnouncementsResponse> => {
+  return api.get('/announcements', { params: { page } });
+};
+
+export const getAnnouncement = (
+  announcementId: string,
+): Promise<AnnouncementResponse> => {
+  return api.get(`/announcements/${announcementId}`);
+};

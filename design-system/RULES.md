@@ -13,6 +13,7 @@ Owner: @jmdelpinob (design-system pull requests from promote are assigned here).
 - A list page is a route under `src/app/routes/app/` wrapping `ContentLayout` with a title, a create action in a `FormDrawer` above the list, and a feature `*-list.tsx` built on `Table`.
 - A record opens on its own route (`paths.app.<entity>.getHref(id)`) from a `View` link in the last columns; delete is a `ConfirmationDialog` beside it.
 - While loading, show a centred `Spinner size="lg"` in an `h-48` box.
+- Record titles in tables are bold; pinned records show a small Pinned label beside the title.
 
 ## Status and colour
 

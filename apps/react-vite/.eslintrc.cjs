@@ -50,6 +50,11 @@ module.exports = {
               // disables cross-feature imports:
               // eg. src/features/discussions should not import from src/features/comments, etc.
               {
+                target: './src/features/announcements',
+                from: './src/features',
+                except: ['./announcements'],
+              },
+              {
                 target: './src/features/auth',
                 from: './src/features',
                 except: ['./auth'],
