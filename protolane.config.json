@@ -21,7 +21,7 @@
   "designScope": "^(apps\\/react-vite\\/src|apps\\/react-vite\\/prototype)/.+\\.(tsx?|jsx?|css|html)$",
   "productCode": "^(apps\\/react-vite\\/src)/.+\\.(tsx?|jsx?|mjs)$",
   "env": ".env",
-  "signIn": "none",
+  "signIn": "manual",
   "preview": {
     "source": "deployment",
     "match": "Preview",

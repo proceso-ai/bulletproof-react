@@ -1,6 +1,6 @@
 # Cheat sheet: the ten things you type or say
 
-Type these to Claude in the Claude app's **Code** tab (or in Terminal after `claude`), in the bulletproof-react folder. Plain words work as well as the `/protolane:` commands.
+Type these to Claude in the Claude app's **Code** tab (or in Terminal after `claude`), in the bulletproof-react folder. Plain words work as well as the commands in brackets.
 
 1. **"Set me up"** (`/protolane:setup`). Checks this computer, fixes what it can, tells you exactly what to do for the rest, then opens the app. Safe to run any time: on a ready computer it changes nothing.
 2. **"Here are my notes for spare parts"** (`/protolane:brief`). Paste notes, attach a file or give a page link. Claude asks at most three questions and saves the feature's brief.
