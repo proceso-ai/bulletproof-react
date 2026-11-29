@@ -1,5 +1,5 @@
 {
-  "kit": "0.1.0",
+  "kit": "0.2.0",
   "repo": "proceso-ai/bulletproof-react",
   "app": "apps/react-vite",
   "run": "yarn",
@@ -24,7 +24,8 @@
   "designScope": "^(apps\\/react-vite\\/src|apps\\/react-vite\\/prototype)/.+\\.(tsx?|jsx?|css|html)$",
   "productCode": "^(apps\\/react-vite\\/src)/.+\\.(tsx?|jsx?|mjs)$",
   "env": ".env",
-  "signIn": "manual",
+  "signIn": "form",
+  "signInPath": "/auth/login",
   "preview": {
     "source": "vercel",
     "host": "Vercel"

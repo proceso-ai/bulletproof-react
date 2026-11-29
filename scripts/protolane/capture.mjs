@@ -1,6 +1,6 @@
 // Screenshots of the running preview for checkpoint, variants and handover: system Chrome, headless, over DevTools.
-// With signIn "supabase" in protolane.config.json, signs in as PROTOTYPE_EMAIL / PROTOTYPE_PASSWORD from the app's env
-// file; credentials are never printed. Throws an Error with one plain sentence when Chrome is missing or does not start.
+// With signIn "supabase" or "form" in protolane.config.json, signs in as PROTOTYPE_EMAIL / PROTOTYPE_PASSWORD from the app's
+// env file ("form": through the app's own page at signInPath, never registering); credentials are never printed. Throws an Error with one plain sentence when Chrome is missing or does not start.
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -45,6 +45,28 @@ async function session() {
     value: JSON.stringify(await response.json()),
   };
 }
+
+function formCredentials() {
+  if (config.signIn !== "form") return null;
+  const env = envFile();
+  const [email, password] = ["PROTOTYPE_EMAIL", "PROTOTYPE_PASSWORD"].map(env);
+  return email && password ? { email, password } : null;
+}
+
+const fillAndSubmit = ({ email, password }) => `(() => {
+  const set = (el, value) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, value);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  const secret = document.querySelector('input[type=password]');
+  const login = secret?.form?.querySelector('input[type=email], input[name*=email i], input[name*=user i], input[type=text]');
+  if (!secret || !login) return false;
+  set(login, ${JSON.stringify(email)});
+  set(secret, ${JSON.stringify(password)});
+  secret.form.requestSubmit();
+  return true;
+})()`;
 
 export async function openBrowser() {
   const chrome = chromes.find((path) => path && existsSync(path));
@@ -131,6 +153,9 @@ export async function openBrowser() {
   await send("Runtime.enable");
   await viewport(1440, 900);
   const signIn = await session();
+  const form = formCredentials();
+  let formSignedIn = false;
+  let formTried = false;
   if (signIn)
     await send("Page.addScriptToEvaluateOnNewDocument", {
       source: `localStorage.setItem(${JSON.stringify(signIn.storageKey)}, ${JSON.stringify(signIn.value)});`,
@@ -148,6 +173,17 @@ export async function openBrowser() {
     }
     await sleep(1500);
   }
+  async function signInByForm(url) {
+    const page = new URL(config.signInPath ?? "/login", url);
+    await send("Page.navigate", { url: page.href });
+    await settled();
+    if (!(await evaluate(fillAndSubmit(form)))) return false;
+    for (let i = 0; i < 40; i++) {
+      await sleep(250);
+      if ((await evaluate("location.pathname")) !== page.pathname) return true;
+    }
+    return false;
+  }
   const png = async () =>
     Buffer.from(
       (await send("Page.captureScreenshot", { format: "png" })).data,
@@ -155,8 +191,14 @@ export async function openBrowser() {
     );
 
   return {
-    signedIn: !!signIn,
+    get signedIn() {
+      return !!signIn || formSignedIn;
+    },
     async shot(url, { click } = {}) {
+      if (form && !formTried) {
+        formTried = true;
+        formSignedIn = await signInByForm(url);
+      }
       await send("Page.navigate", { url });
       await settled();
       if (click) {

@@ -320,6 +320,7 @@ async function capture(url, shots) {
 
 const signInWarnings = {
   supabase: `screenshots show the sign-in page, because ${config.env} has no working PROTOTYPE_EMAIL and PROTOTYPE_PASSWORD`,
+  form: `screenshots show the sign-in page, because signing in at ${config.signInPath ?? "/login"} with PROTOTYPE_EMAIL and PROTOTYPE_PASSWORD from ${config.env} failed`,
   manual:
     "screenshots show the sign-in page, because the kit cannot sign in to this app yet (protolane.config.json → signIn)",
 };
