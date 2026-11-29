@@ -16,6 +16,12 @@ On this branch's preview (or the app run locally), sign in and open `/app/polls`
 
 ![/app/polls](handover/1-app-polls.png)
 
+### `/app/polls/poll-13`
+
+On this branch's preview (or the app run locally), sign in and open `/app/polls/poll-13`.
+
+![/app/polls/poll-13](handover/2-app-polls-poll-13.png)
+
 ## Decisions
 
 - "View" opens a poll on its own page. The "v1 page" version was restored after "v2 drawer" was saved, and the "v3 page" version was restored after "v4 drawer" was saved. The reason was not recorded.
