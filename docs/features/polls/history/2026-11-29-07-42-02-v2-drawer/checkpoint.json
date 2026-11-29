@@ -1,0 +1,15 @@
+{
+  "label": "v2 drawer",
+  "date": "2026-11-29T07:42:02.265Z",
+  "tag": "checkpoint/polls/v2-drawer",
+  "screens": [
+    {
+      "path": "/app/polls",
+      "file": "1-app-polls.png"
+    },
+    {
+      "path": "/app/polls/poll-13",
+      "file": "2-app-polls-poll-13.png"
+    }
+  ]
+}
