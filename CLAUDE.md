@@ -1,6 +1,6 @@
 <!-- protolane:start -->
 
-## Designer lane (protolane 0.1.0)
+## Designer lane (protolane 0.2.0)
 
 Written by protolane's adopt; re-run adopt to refresh it. These rules hold in every session, whoever is typing, except that a session started with `LANE=engineer` skips rule 3 to build the real thing behind a fake (`/protolane:harden`). Prototype mode (fakes on, badge in the corner) is on when the app runs locally and on branch previews, off in production builds; `PROTOTYPE=off` turns it off. The designer commands are `/protolane:<command>` (start, status, share, checkpoint, history, restore, variants, brief, handover, promote, harden, setup); paths and commands they use are in `protolane.config.json`.
 
