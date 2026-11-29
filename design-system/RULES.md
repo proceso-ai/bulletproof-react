@@ -17,6 +17,7 @@ Owner: @jmdelpinob (design-system pull requests from promote are assigned here).
 ## Status and colour
 
 - Colours come from the theme tokens in `src/index.css` (`bg-primary`, `text-muted-foreground`, `bg-destructive`); destructive actions use the `destructive` button variant.
+- In tables, vote counts are bold, and items still open show a small `Open` label next to their name.
 
 ## Copy
 

@@ -3,6 +3,7 @@ import Axios, { InternalAxiosRequestConfig } from 'axios';
 import { useNotifications } from '@/components/ui/notifications';
 import { env } from '@/config/env';
 import { paths } from '@/config/paths';
+import { Meta, Poll } from '@/types/api';
 
 function authRequestInterceptor(config: InternalAxiosRequestConfig) {
   if (config.headers) {
@@ -40,3 +41,11 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+
+export const getPolls = (page = 1): Promise<{ data: Poll[]; meta: Meta }> => {
+  return api.get(`/polls`, { params: { page } });
+};
+
+export const getPoll = (pollId: string): Promise<{ data: Poll }> => {
+  return api.get(`/polls/${pollId}`);
+};
