@@ -22,7 +22,10 @@ export const PollDrawer = ({ pollId, question, trigger }: PollDrawerProps) => {
   return (
     <Drawer>
       <DrawerTrigger asChild>{trigger}</DrawerTrigger>
-      <DrawerContent className="flex w-full flex-col justify-between overflow-y-auto sm:max-w-xl">
+      <DrawerContent
+        data-variant="variant-poll-open-b"
+        className="flex w-full flex-col justify-between overflow-y-auto sm:max-w-xl"
+      >
         <div className="flex flex-col gap-4">
           <DrawerHeader>
             <DrawerTitle>{question}</DrawerTitle>
