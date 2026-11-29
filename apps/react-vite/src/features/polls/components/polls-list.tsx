@@ -2,8 +2,11 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router';
 
 import { Button } from '@/components/ui/button';
+import { Link } from '@/components/ui/link';
 import { Spinner } from '@/components/ui/spinner';
 import { Table } from '@/components/ui/table';
+import { paths } from '@/config/paths';
+import { useVariant } from '@/lib/variant';
 import { formatDate } from '@/utils/format';
 
 import { getPollQueryOptions } from '../api/get-poll';
@@ -11,6 +14,7 @@ import { usePolls } from '../api/get-polls';
 import { countVotes } from '../utils/count-votes';
 import { isPollOpen } from '../utils/is-poll-open';
 
+import { PollDialog } from './poll-dialog';
 import { PollDrawer } from './poll-drawer';
 import { PollLoadError } from './poll-load-error';
 
@@ -21,6 +25,11 @@ export const PollsList = () => {
     page: +(searchParams.get('page') || 1),
   });
   const queryClient = useQueryClient();
+  const variant = useVariant(
+    'variant-poll-open-a',
+    'variant-poll-open-b',
+    'variant-poll-open-c',
+  );
 
   if (pollsQuery.isLoading) {
     return (
@@ -42,7 +51,7 @@ export const PollsList = () => {
     );
   }
 
-  return (
+  const table = (
     <Table
       data={polls}
       columns={[
@@ -96,8 +105,19 @@ export const PollsList = () => {
               queryClient.prefetchQuery(getPollQueryOptions(id));
             };
 
+            if (variant === 'variant-poll-open-a') {
+              return (
+                <Link onMouseEnter={prefetch} to={paths.app.poll.getHref(id)}>
+                  View
+                </Link>
+              );
+            }
+
+            const PollOverlay =
+              variant === 'variant-poll-open-b' ? PollDrawer : PollDialog;
+
             return (
-              <PollDrawer
+              <PollOverlay
                 pollId={id}
                 question={question}
                 trigger={
@@ -123,4 +143,6 @@ export const PollsList = () => {
       }
     />
   );
+
+  return <div data-variant={variant}>{table}</div>;
 };
