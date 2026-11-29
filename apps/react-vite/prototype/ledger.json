@@ -1,0 +1,29 @@
+{
+  "generated": "by scripts/protolane/ledger.mjs from the fake headers; never edit by hand",
+  "fakes": [
+    {
+      "feature": "polls",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/polls/get-poll.ts",
+      "standsInFor": "GET /api/polls/:pollId",
+      "why": "Polls have no table or API yet.",
+      "contract": "{ data: Poll } with the same Poll as GET /api/polls; 404 when there is no such poll",
+      "screens": [
+        "/app/polls/:pollId"
+      ],
+      "task": "Build GET /api/polls/:pollId returning { data: Poll } with the same Poll as GET /api/polls; 404 when there is no such poll"
+    },
+    {
+      "feature": "polls",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/polls/get-polls.ts",
+      "standsInFor": "GET /api/polls",
+      "why": "Polls have no table or API yet.",
+      "contract": "{ data: Poll[] (newest first, 10 per page); meta: { page, total, totalPages } } where Poll { id; createdAt: ms; question; closesAt: ms; author: { id, firstName, lastName }; options: { id, label, votes: integer }[] }",
+      "screens": [
+        "/app/polls"
+      ],
+      "task": "Build GET /api/polls returning { data: Poll[] (newest first, 10 per page); meta: { page, total, totalPages } } where Poll { id; createdAt: ms; question; closesAt: ms; author: { id, firstName, lastName }; options: { id, label, votes: integer }[] }"
+    }
+  ]
+}

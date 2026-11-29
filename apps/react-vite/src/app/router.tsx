@@ -59,6 +59,16 @@ export const createAppRouter = (queryClient: QueryClient) =>
             ),
         },
         {
+          path: paths.app.polls.path,
+          lazy: () =>
+            import('./routes/app/polls/polls').then(convert(queryClient)),
+        },
+        {
+          path: paths.app.poll.path,
+          lazy: () =>
+            import('./routes/app/polls/poll').then(convert(queryClient)),
+        },
+        {
           path: paths.app.users.path,
           lazy: () => import('./routes/app/users').then(convert(queryClient)),
         },

@@ -34,6 +34,14 @@ export const paths = {
       path: 'discussions/:discussionId',
       getHref: (id: string) => `/app/discussions/${id}`,
     },
+    polls: {
+      path: 'polls',
+      getHref: () => '/app/polls',
+    },
+    poll: {
+      path: 'polls/:pollId',
+      getHref: (id: string) => `/app/polls/${id}`,
+    },
     users: {
       path: 'users',
       getHref: () => '/app/users',

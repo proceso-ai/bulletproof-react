@@ -1,0 +1,35 @@
+{
+  "kit": "0.2.0",
+  "repo": "proceso-ai/bulletproof-react",
+  "app": "apps/react-vite",
+  "run": "yarn",
+  "devCommand": ["yarn", "dev", "--open"],
+  "checks": [
+    "yarn --cwd apps/react-vite check-types",
+    "yarn --cwd apps/react-vite lint"
+  ],
+  "components": "apps/react-vite/src/components/ui",
+  "componentImport": "@/components/ui",
+  "tokens": "apps/react-vite/src/index.css",
+  "tokenExamples": {
+    "colour": "bg-background, text-foreground or border-border",
+    "size": "p-4, text-sm or rounded-md"
+  },
+  "contract": "apps/react-vite/src/types",
+  "client": "apps/react-vite/src/lib/api-client.ts",
+  "screens": "apps/react-vite/src/features",
+  "prototype": "apps/react-vite/prototype",
+  "features": "docs/features",
+  "variantHook": "apps/react-vite/src/lib/variant.ts",
+  "designScope": "^(apps\\/react-vite\\/src|apps\\/react-vite\\/prototype)/.+\\.(tsx?|jsx?|css|html)$",
+  "productCode": "^(apps\\/react-vite\\/src)/.+\\.(tsx?|jsx?|mjs)$",
+  "env": ".env",
+  "signIn": "form",
+  "signInPath": "/auth/login",
+  "preview": {
+    "source": "vercel",
+    "host": "Vercel"
+  },
+  "ownServiceWorker": true,
+  "owner": "jmdelpinob"
+}

@@ -1,0 +1,11 @@
+{
+  "label": "v4 drawer",
+  "date": "2026-11-29T08:50:34.856Z",
+  "tag": "checkpoint/polls/v4-drawer",
+  "screens": [
+    {
+      "path": "/app/polls",
+      "file": "1-app-polls.png"
+    }
+  ]
+}

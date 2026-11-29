@@ -1,0 +1,15 @@
+{
+  "label": "v1 page",
+  "date": "2026-11-29T07:40:46.055Z",
+  "tag": "checkpoint/polls/v1-page",
+  "screens": [
+    {
+      "path": "/app/polls",
+      "file": "1-app-polls.png"
+    },
+    {
+      "path": "/app/polls/poll-13",
+      "file": "2-app-polls-poll-13.png"
+    }
+  ]
+}
