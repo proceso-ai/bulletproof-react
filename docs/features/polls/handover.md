@@ -8,8 +8,6 @@ Polls is for team leads who decide things today by counting replies in a discuss
 
 Creating a poll and voting are not built or designed yet, so the goal of asking a quick poll with a few options and a closing date is only shown through ready-made examples.
 
-The screenshots on this page may show the sign-in page instead of Polls, because the kit cannot sign in to this app yet. Sign in and open each screen to see it.
-
 ## Screens
 
 ### `/app/polls`
@@ -18,15 +16,9 @@ On this branch's preview (or the app run locally), sign in and open `/app/polls`
 
 ![/app/polls](handover/1-app-polls.png)
 
-### `/app/polls/poll-13`
-
-On this branch's preview (or the app run locally), sign in and open `/app/polls/poll-13`.
-
-![/app/polls/poll-13](handover/2-app-polls-poll-13.png)
-
 ## Decisions
 
-- "View" opens a poll on its own page. This is the "v1 page" version, restored after the "v2 drawer" version was saved. The reason was not recorded.
+- "View" opens a poll on its own page. The "v1 page" version was restored after "v2 drawer" was saved, and the "v3 page" version was restored after "v4 drawer" was saved. The reason was not recorded.
 - Two other ways of opening a poll are still in the prototype for comparison: a side drawer (add `?variant=b` to the list's address) and a pop-up window (`?variant=c`). They are not the chosen design.
 - Anonymous voting and notifications are left out, as asked in the brief. No reason was recorded.
 
