@@ -4,15 +4,19 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { Button } from '@/components/ui/button';
+import { Link } from '@/components/ui/link';
 import { Spinner } from '@/components/ui/spinner';
 import { Table } from '@/components/ui/table';
+import { paths } from '@/config/paths';
 import { useDisclosure } from '@/hooks/use-disclosure';
 import { useUser } from '@/lib/auth';
+import { useVariant } from '@/lib/variant';
 import { formatDate } from '@/utils/format';
 
 import { getKudosQueryOptions } from '../api/get-kudos';
 import { useKudosList } from '../api/get-kudos-list';
 
+import { KudosDialog } from './kudos-dialog';
 import { KudosDrawer } from './kudos-drawer';
 import { KudosLoadError } from './kudos-load-error';
 
@@ -24,6 +28,11 @@ export const KudosList = () => {
   });
   const queryClient = useQueryClient();
   const user = useUser();
+  const variant = useVariant(
+    'variant-kudos-open-a',
+    'variant-kudos-open-b',
+    'variant-kudos-open-c',
+  );
   const { isOpen, open, close } = useDisclosure();
   const [openedId, setOpenedId] = useState<string>();
 
@@ -130,15 +139,30 @@ export const KudosList = () => {
             title: '',
             field: 'id',
             Cell({ entry: { id } }) {
+              const prefetch = () => {
+                queryClient.prefetchQuery(getKudosQueryOptions(id));
+              };
+
+              if (variant === 'variant-kudos-open-a') {
+                return (
+                  <Link
+                    data-variant={variant}
+                    onMouseEnter={prefetch}
+                    to={paths.app.kudosDetail.getHref(id)}
+                  >
+                    View
+                  </Link>
+                );
+              }
+
               return (
                 <Button
                   id={`view-kudos-${id}`}
+                  data-variant={variant}
                   variant="link"
                   size="sm"
                   aria-haspopup="dialog"
-                  onMouseEnter={() => {
-                    queryClient.prefetchQuery(getKudosQueryOptions(id));
-                  }}
+                  onMouseEnter={prefetch}
                   onClick={() => {
                     setOpenedId(id);
                     open();
@@ -158,8 +182,16 @@ export const KudosList = () => {
           }
         }
       />
-      {openedId && (
+      {variant === 'variant-kudos-open-b' && openedId && (
         <KudosDrawer
+          kudosId={openedId}
+          isOpen={isOpen}
+          onClose={close}
+          onCloseAutoFocus={returnFocus}
+        />
+      )}
+      {variant === 'variant-kudos-open-c' && openedId && (
+        <KudosDialog
           kudosId={openedId}
           isOpen={isOpen}
           onClose={close}

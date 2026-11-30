@@ -64,6 +64,13 @@ export const createAppRouter = (queryClient: QueryClient) =>
             import('./routes/app/kudos/kudos').then(convert(queryClient)),
         },
         {
+          path: paths.app.kudosDetail.path,
+          lazy: () =>
+            import('./routes/app/kudos/kudos-detail').then(
+              convert(queryClient),
+            ),
+        },
+        {
           path: paths.app.users.path,
           lazy: () => import('./routes/app/users').then(convert(queryClient)),
         },

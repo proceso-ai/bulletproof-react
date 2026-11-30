@@ -1,3 +1,4 @@
+import { DialogTitle } from '@/components/ui/dialog';
 import { DrawerTitle } from '@/components/ui/drawer';
 import { Spinner } from '@/components/ui/spinner';
 
@@ -6,7 +7,12 @@ import { useKudos } from '../api/get-kudos';
 import { KudosLoadError } from './kudos-load-error';
 import { KudosView } from './kudos-view';
 
-export const KudosOverlayBody = ({ kudosId }: { kudosId: string }) => {
+type KudosOverlayBodyProps = {
+  kudosId: string;
+  Title: typeof DialogTitle | typeof DrawerTitle;
+};
+
+export const KudosOverlayBody = ({ kudosId, Title }: KudosOverlayBodyProps) => {
   const kudosQuery = useKudos({ kudosId });
   const kudos = kudosQuery.data?.data;
 
@@ -33,11 +39,11 @@ export const KudosOverlayBody = ({ kudosId }: { kudosId: string }) => {
 
   return (
     <>
-      <DrawerTitle className="pr-6">
+      <Title className="pr-6">
         {kudos
           ? `Kudos for ${kudos.to.firstName} ${kudos.to.lastName}`
           : 'Kudos'}
-      </DrawerTitle>
+      </Title>
       <div>{renderContent()}</div>
     </>
   );
