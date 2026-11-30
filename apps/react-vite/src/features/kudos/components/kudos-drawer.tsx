@@ -1,4 +1,4 @@
-import { Drawer, DrawerContent, DrawerTitle } from '@/components/ui/drawer';
+import { Drawer, DrawerContent } from '@/components/ui/drawer';
 
 import { KudosOverlayBody } from './kudos-overlay-body';
 
@@ -18,12 +18,11 @@ export const KudosDrawer = ({
   return (
     <Drawer open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DrawerContent
-        data-variant="variant-kudos-open-b"
         className="flex flex-col overflow-y-auto sm:max-w-xl"
         aria-describedby={undefined}
         onCloseAutoFocus={onCloseAutoFocus}
       >
-        <KudosOverlayBody kudosId={kudosId} Title={DrawerTitle} />
+        <KudosOverlayBody kudosId={kudosId} />
       </DrawerContent>
     </Drawer>
   );

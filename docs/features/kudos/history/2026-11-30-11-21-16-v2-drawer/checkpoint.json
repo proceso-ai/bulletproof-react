@@ -1,0 +1,16 @@
+{
+  "label": "v2 drawer",
+  "date": "2026-11-30T11:21:16.505Z",
+  "tag": "checkpoint/kudos/2026-11-30-11-21-16-v2-drawer",
+  "screens": [
+    {
+      "path": "/app/kudos",
+      "file": "1-app-kudos.png"
+    },
+    {
+      "path": "/app/kudos",
+      "click": "tbody button",
+      "file": "2-app-kudos-open.png"
+    }
+  ]
+}

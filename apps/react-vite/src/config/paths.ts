@@ -38,10 +38,6 @@ export const paths = {
       path: 'kudos',
       getHref: () => '/app/kudos',
     },
-    kudosDetail: {
-      path: 'kudos/:kudosId',
-      getHref: (id: string) => `/app/kudos/${id}`,
-    },
     users: {
       path: 'users',
       getHref: () => '/app/users',
