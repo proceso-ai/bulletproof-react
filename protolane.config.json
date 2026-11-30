@@ -1,0 +1,53 @@
+{
+  "kit": "0.5.0",
+  "repo": "proceso-ai/bulletproof-react",
+  "app": "apps/react-vite",
+  "run": "yarn",
+  "devCommand": ["yarn", "dev", "--open"],
+  "build": {
+    "command": "npx vite build --outDir dist --emptyOutDir --logLevel warn",
+    "output": ["dist"]
+  },
+  "checks": [
+    "yarn --cwd apps/react-vite check-types",
+    "yarn --cwd apps/react-vite lint"
+  ],
+  "components": "apps/react-vite/src/components/ui",
+  "componentImport": "@/components/ui",
+  "tokens": "apps/react-vite/src/index.css",
+  "tokenExamples": {
+    "colour": "bg-background, text-foreground or border-border",
+    "size": "p-4, text-sm or rounded-md"
+  },
+  "contract": "apps/react-vite/src/types",
+  "client": "apps/react-vite/src/lib/api-client.ts",
+  "screens": "apps/react-vite/src/features",
+  "prototype": "apps/react-vite/prototype",
+  "features": "docs/features",
+  "variantHook": "apps/react-vite/src/lib/variant.ts",
+  "designScope": "^(apps\\/react-vite\\/src|apps\\/react-vite\\/prototype)/.+\\.(tsx?|jsx?|css|html)$",
+  "productCode": "^(apps\\/react-vite\\/src)/.+\\.(tsx?|jsx?|mjs)$",
+  "env": ".env",
+  "signIn": "form",
+  "signInPath": "/auth/login",
+  "preview": {
+    "source": "deployment",
+    "match": "Preview",
+    "host": "Vercel"
+  },
+  "ownServiceWorker": true,
+  "owner": "jmdelpinob",
+  "protected": [
+    "/apps/react-vite/prototype/ledger-exceptions.json",
+    "/design-system/baseline.json",
+    "/.github/",
+    "/.claude/settings.json",
+    "/protolane.config.json",
+    "/scripts/protolane/",
+    "/apps/react-vite/src/features/auth/",
+    "/apps/react-vite/src/lib/auth.tsx",
+    "/apps/react-vite/src/lib/authorization.tsx",
+    "/apps/react-vite/src/testing/mocks/",
+    "/apps/react-vite/mock-server.ts"
+  ]
+}
