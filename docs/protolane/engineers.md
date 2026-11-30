@@ -43,6 +43,7 @@ The rows match `git diff --stat` of this adopt (protolane 0.5.0).
 | `scripts/protolane/session.mjs`                    | added      | Nothing: read or run only by designer commands and the kit's checks.                                                                                                     |
 | `scripts/protolane/setup.sh`                       | added      | Nothing: read or run only by designer commands and the kit's checks.                                                                                                     |
 | `apps/react-vite/.env.example`                     | changed    | Nothing: adds the mock-only test account screenshots sign in with (`designer@example.test`, seeded into the mock API in prototype mode).                                 |
+| `apps/react-vite/vercel.json`                      | added      | Branch previews on Vercel: output folder `dist`, and every path serves `index.html`. Production builds are unchanged.                                                    |
 | `apps/react-vite/tailwind.config.cjs`              | changed    | Nothing: Tailwind also scans `apps/react-vite/prototype/` so the badge's classes exist.                                                                                  |
 
 **Build config**: `apps/react-vite/vite.config.ts`: import `prototype` from `./prototype/vite.ts` and add `...prototype({ command, env })` to `plugins`, made by the adopt skill after these rows; it is the only change to the app's build config and does nothing off `design/` branches.
