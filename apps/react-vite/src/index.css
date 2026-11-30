@@ -33,6 +33,35 @@
     --ring: 222.2 84% 4.9%;
 
     --radius: 0.5rem;
+
+    /* Palette colours the app uses */
+    --white: 0 0% 100%;
+    --black: 0 0% 0%;
+    --gray-50: 210 20% 98%;
+    --gray-200: 220 13% 91%;
+    --gray-300: 216 12.2% 83.9%;
+    --gray-400: 217.9 10.6% 64.9%;
+    --gray-500: 220 8.9% 46.1%;
+    --gray-600: 215 13.8% 34.1%;
+    --gray-700: 216.9 19.1% 26.7%;
+    --gray-900: 220.9 39.3% 11%;
+    --slate-500: 215.4 16.3% 46.9%;
+    --slate-600: 215.3 19.3% 34.5%;
+    --slate-900: 222.2 47.4% 11.2%;
+    --blue-500: 217.2 91.2% 59.8%;
+    --blue-600: 221.2 83.2% 53.3%;
+    --red-500: 0 84.2% 60.2%;
+    --red-600: 0 72.2% 50.6%;
+    --green-500: 142.1 70.6% 45.3%;
+    --yellow-500: 45.4 93.4% 47.5%;
+
+    /* Sizes the components use */
+    --dialog-width: 425px;
+    --drawer-width: 540px;
+    --drawer-max-width: 800px;
+    --dropdown-min-width: 8rem;
+    --textarea-min-height: 60px;
+    --text-message: 0.8rem;
   }
 
   .dark {
