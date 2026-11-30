@@ -3,6 +3,13 @@ import Axios, { InternalAxiosRequestConfig } from 'axios';
 import { useNotifications } from '@/components/ui/notifications';
 import { env } from '@/config/env';
 import { paths } from '@/config/paths';
+import {
+  CreateKudosInput,
+  Kudos,
+  KudosListResponse,
+  KudosRecipientsResponse,
+  KudosResponse,
+} from '@/types/kudos';
 
 function authRequestInterceptor(config: InternalAxiosRequestConfig) {
   if (config.headers) {
@@ -40,3 +47,19 @@ api.interceptors.response.use(
     return Promise.reject(error);
   },
 );
+
+export const getKudosList = (page = 1): Promise<KudosListResponse> => {
+  return api.get('/kudos', { params: { page } });
+};
+
+export const getKudos = (kudosId: string): Promise<KudosResponse> => {
+  return api.get(`/kudos/${kudosId}`);
+};
+
+export const getKudosRecipients = (): Promise<KudosRecipientsResponse> => {
+  return api.get('/kudos-recipients');
+};
+
+export const createKudos = (data: CreateKudosInput): Promise<Kudos> => {
+  return api.post('/kudos', data);
+};

@@ -11,6 +11,7 @@ Rules the code cannot express. Read before building a screen. One line each; no 
 - A list page is a route under `src/app/routes/app/` wrapping `ContentLayout` with a title, a create action in a `FormDrawer` above the list, and a feature `*-list.tsx` built on `Table`.
 - A record opens on its own route (`paths.app.<entity>.getHref(id)`) from a `View` link in the last columns; delete is a `ConfirmationDialog` beside it.
 - While loading, show a centred `Spinner size="lg"` in an `h-48` box.
+- In tables, counts are bold, and items addressed to the signed-in person carry a small `For you` label next to their text.
 
 ## Status and colour
 

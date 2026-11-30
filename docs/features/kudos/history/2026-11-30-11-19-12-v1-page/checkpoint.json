@@ -1,0 +1,15 @@
+{
+  "label": "v1 page",
+  "date": "2026-11-30T11:19:12.578Z",
+  "tag": "checkpoint/kudos/2026-11-30-11-19-12-v1-page",
+  "screens": [
+    {
+      "path": "/app/kudos",
+      "file": "1-app-kudos.png"
+    },
+    {
+      "path": "/app/kudos/kudos-1",
+      "file": "2-app-kudos-kudos-1.png"
+    }
+  ]
+}

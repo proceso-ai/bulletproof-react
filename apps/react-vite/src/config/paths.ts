@@ -34,6 +34,14 @@ export const paths = {
       path: 'discussions/:discussionId',
       getHref: (id: string) => `/app/discussions/${id}`,
     },
+    kudos: {
+      path: 'kudos',
+      getHref: () => '/app/kudos',
+    },
+    kudosDetail: {
+      path: 'kudos/:kudosId',
+      getHref: (id: string) => `/app/kudos/${id}`,
+    },
     users: {
       path: 'users',
       getHref: () => '/app/users',

@@ -1,4 +1,45 @@
 {
   "generated": "by scripts/protolane/ledger.mjs from the fake headers; never edit by hand",
-  "fakes": []
+  "fakes": [
+    {
+      "feature": "kudos",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/kudos/create-kudos.ts",
+      "standsInFor": "POST /kudos",
+      "why": "Kudos have no table or API yet.",
+      "contract": "takes { toId, message }, returns Kudos from the signed-in user",
+      "screens": ["/app/kudos"],
+      "task": "Build POST /kudos returning takes { toId, message }, returns Kudos from the signed-in user"
+    },
+    {
+      "feature": "kudos",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/kudos/get-kudos-list.ts",
+      "standsInFor": "GET /kudos",
+      "why": "Kudos have no table or API yet.",
+      "contract": "{ data: Kudos[] newest first, meta: { page, total, totalPages } }, 10 per page, own team only",
+      "screens": ["/app/kudos"],
+      "task": "Build GET /kudos returning { data: Kudos[] newest first, meta: { page, total, totalPages } }, 10 per page, own team only"
+    },
+    {
+      "feature": "kudos",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/kudos/get-kudos-recipients.ts",
+      "standsInFor": "GET /kudos-recipients",
+      "why": "The prototype team has no teammates to thank. The real GET /users may be enough instead.",
+      "contract": "{ data: KudosPerson[] }, the team without the signed-in user",
+      "screens": ["/app/kudos"],
+      "task": "Build GET /kudos-recipients returning { data: KudosPerson[] }, the team without the signed-in user"
+    },
+    {
+      "feature": "kudos",
+      "kind": "stand-in",
+      "file": "apps/react-vite/prototype/fakes/kudos/get-kudos.ts",
+      "standsInFor": "GET /kudos/:kudosId",
+      "why": "Kudos and cheers have no table or API yet.",
+      "contract": "{ data: Kudos & { cheers: Cheer[] oldest first } }, 404 when it is not the team's",
+      "screens": ["/app/kudos/:kudosId"],
+      "task": "Build GET /kudos/:kudosId returning { data: Kudos & { cheers: Cheer[] oldest first } }, 404 when it is not the team's"
+    }
+  ]
 }
